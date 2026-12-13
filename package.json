@@ -13,13 +13,13 @@
     "check": "oxlint && oxfmt"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "^0.4.10",
-    "@astrojs/starlight": "^0.43.2",
+    "@astrojs/markdown-satteri": "^0.5.0",
+    "@astrojs/starlight": "^0.43.3",
     "@resvg/resvg-js": "^2.6.2",
-    "astro": "^7.4.14",
+    "astro": "^7.5.1",
     "mermaid": "^12.4.1",
     "reading-time": "^1.5.0",
-    "satori": "^0.64.3",
+    "satori": "^0.65.0",
     "satteri": "^0.11.7",
     "sharp": "^0.35.6",
     "starlight-image-zoom": "^0.16.3",
@@ -30,5 +30,5 @@
     "oxlint": "^1.97.0",
     "typescript": "^7.0.2"
   },
-  "packageManager": "pnpm@12.28.0"
+  "packageManager": "pnpm@12.29.0"
 }
