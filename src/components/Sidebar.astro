@@ -95,7 +95,8 @@ const isInitial = (entries: SidebarEntry[], index: number) =>
 <style>
   /** Always show the scrollbar gutter. */
   :global(.sidebar-pane) {
-    overflow-y: scroll;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
   }
 
   /* Styles for the custom tab switcher. */

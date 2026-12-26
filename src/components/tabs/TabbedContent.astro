@@ -1,29 +1,28 @@
 ---
-import TabListItem from './TabListItem.astro';
+import type { HTMLAttributes } from "astro/types";
 
-export interface Props {
+import TabListItem from "./TabListItem.astro";
+
+export interface Props extends HTMLAttributes<HTMLDivElement> {
   tabs?: { label: string; id: string; initial?: boolean }[];
   styled?: boolean;
-  class?: string;
 }
 
-const { tabs, styled } = Astro.props as Props;
+const { tabs, styled, class: className, ...attributes } = Astro.props;
 ---
 
 <tabbed-content>
-  <ul class:list={['tab-list', Astro.props.class, { 'tab-list--styled': styled }]}>
+  <ul class:list={["tab-list", className, { "tab-list--styled": styled }]} {...attributes}>
     <slot name="tab-list">
-      {
-        tabs?.map((tab) => (
-          <TabListItem id={tab.id} initial={tab.initial}>
-            {tab.label}
-          </TabListItem>
-        ))
-      }
+      {tabs?.map((tab) => (
+        <TabListItem id={tab.id} initial={tab.initial}>
+          {tab.label}
+        </TabListItem>
+      ))}
     </slot>
   </ul>
 
-  <div class:list={['panels', Astro.props.class, { 'panels--styled': styled }]}>
+  <div class:list={["panels", className, { "panels--styled": styled }]} {...attributes}>
     <slot />
   </div>
 </tabbed-content>
@@ -63,43 +62,43 @@ const { tabs, styled } = Astro.props as Props;
     constructor() {
       super();
 
-      const panels = this.querySelectorAll<HTMLElement>('.panels > [id]');
-      const tablist = this.querySelector('.tab-list')!;
-      const tabs = tablist.querySelectorAll('a');
+      const panels = this.querySelectorAll<HTMLElement>(".panels > [id]");
+      const tablist = this.querySelector(".tab-list")!;
+      const tabs = tablist.querySelectorAll("a");
 
-      tablist.setAttribute('role', 'tablist');
+      tablist.setAttribute("role", "tablist");
 
       let initialTab = 0;
 
       Array.prototype.forEach.call(tabs, (tab: HTMLElement, i: number) => {
-        tab.setAttribute('role', 'tab');
-        tab.setAttribute('id', this.id + 'tab' + this.count++);
-        tab.setAttribute('tabindex', '-1');
-        tab.parentElement?.setAttribute('role', 'presentation');
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("id", this.id + "tab" + this.count++);
+        tab.setAttribute("tabindex", "-1");
+        tab.parentElement?.setAttribute("role", "presentation");
         if (!this.TabStore[i]) this.TabStore.push(new Set());
         this.TabStore[i].add(tab);
-        if ('initial' in tab.dataset && tab.dataset.initial !== 'false') initialTab = i;
+        if ("initial" in tab.dataset && tab.dataset.initial !== "false") initialTab = i;
 
         const onClick = (e: MouseEvent) => {
-          const currentTab = tablist.querySelector('[aria-selected]');
+          const currentTab = tablist.querySelector("[aria-selected]");
           if (e.currentTarget !== currentTab) {
             e.preventDefault();
             this.switchTab(e.currentTarget as HTMLElement, i);
           }
         };
-        tab.addEventListener('click', onClick);
-        tab.addEventListener('auxclick', onClick);
+        tab.addEventListener("click", onClick);
+        tab.addEventListener("auxclick", onClick);
 
-        tab.addEventListener('keydown', (e) => {
+        tab.addEventListener("keydown", (e) => {
           const index: number = Array.prototype.indexOf.call(tabs, e.currentTarget);
           const dir =
-            e.key === 'ArrowLeft'
+            e.key === "ArrowLeft"
               ? index - 1
-              : e.key === 'ArrowRight'
+              : e.key === "ArrowRight"
                 ? index + 1
-                : e.key === 'Home'
+                : e.key === "Home"
                   ? 0
-                  : e.key === 'End'
+                  : e.key === "End"
                     ? tabs.length - 1
                     : null;
           if (dir !== null) {
@@ -110,35 +109,35 @@ const { tabs, styled } = Astro.props as Props;
       });
 
       Array.prototype.forEach.call(panels, (panel: HTMLElement, i: number) => {
-        panel.setAttribute('role', 'tabpanel');
-        panel.setAttribute('tabindex', '-1');
-        panel.setAttribute('aria-labelledby', tabs[i].id);
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("tabindex", "-1");
+        panel.setAttribute("aria-labelledby", tabs[i].id);
         panel.hidden = true;
         if (!this.PanelStore[i]) this.PanelStore.push(new Set());
         this.PanelStore[i].add(panel);
       });
 
-      tabs[initialTab].removeAttribute('tabindex');
-      tabs[initialTab].setAttribute('aria-selected', 'true');
+      tabs[initialTab].removeAttribute("tabindex");
+      tabs[initialTab].setAttribute("aria-selected", "true");
       panels[initialTab].hidden = false;
     }
 
     switchTab(newTab: HTMLElement, index: number) {
       this.TabStore.forEach((store) =>
         store.forEach((oldTab) => {
-          oldTab.removeAttribute('aria-selected');
-          oldTab.setAttribute('tabindex', '-1');
-        })
+          oldTab.removeAttribute("aria-selected");
+          oldTab.setAttribute("tabindex", "-1");
+        }),
       );
       this.TabStore[index].forEach((newTab) => {
-        newTab.removeAttribute('tabindex');
-        newTab.setAttribute('aria-selected', 'true');
+        newTab.removeAttribute("tabindex");
+        newTab.setAttribute("aria-selected", "true");
       });
 
       this.PanelStore.forEach((store) =>
         store.forEach((oldPanel) => {
           oldPanel.hidden = true;
-        })
+        }),
       );
       this.PanelStore[index].forEach((newPanel) => {
         newPanel.hidden = false;
@@ -148,5 +147,5 @@ const { tabs, styled } = Astro.props as Props;
     }
   }
 
-  customElements.define('tabbed-content', Tabs);
+  customElements.define("tabbed-content", Tabs);
 </script>
