@@ -1,15 +1,17 @@
 ---
-import type { HTMLAttributes } from 'astro/types';
-export interface Props {
+import type { HTMLAttributes } from "astro/types";
+export interface Props extends HTMLAttributes<HTMLLIElement> {
   id: string;
   href?: string;
   initial?: boolean;
-  class?: string;
 }
-const { id, href, initial } = Astro.props;
-const linkHref = href || ('#' + id);
-const linkAttributes: HTMLAttributes<'a'> = initial ? { 'data-initial': 'true' } : {};
+const { id, href, initial, class: className, ...attributes } = Astro.props;
+const linkHref = href || "#" + id;
+const linkAttributes: HTMLAttributes<"a"> = initial ? { "data-initial": "true" } : {};
 ---
-<li class:list={Astro.props.class}>
-  <a href={linkHref} data-tab-id={id} {...linkAttributes}><slot /></a>
+
+<li class:list={[className]} {...attributes}>
+  <a href={linkHref} data-tab-id={id} {...linkAttributes}>
+    <slot />
+  </a>
 </li>
